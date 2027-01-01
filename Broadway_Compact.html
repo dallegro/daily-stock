@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Broadway · 재고 체크</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ee;color:#193e36;font:15px/1.5 system-ui,sans-serif;word-break:keep-all}main,footer>div{width:min(100%,760px);margin:auto;padding:14px}main{padding-bottom:130px}header,.bar,summary,footer>div{display:flex;align-items:center;justify-content:space-between;gap:8px}header{padding:12px 0 20px}header b{letter-spacing:2px;font-size:12px}h1{font-size:26px;margin:0}small,p,label{font-size:13px;color:#52675f}p{margin:8px 0}section,details{background:white;border-radius:16px;padding:16px;margin:12px 0;border:1px solid #dfe6dd}section.hero{background:#15473d;color:white;border:none}.hero small,.hero p{color:#d0e6dd}strong{font-size:26px}button,input,textarea,select{border-radius:9px;padding:9px;background:white;border:1px solid #cddbd3;color:inherit;font:inherit;min-width:0;max-width:100%}button,summary{cursor:pointer;font-size:14px;font-weight:650}button:hover{border-color:#17836c}button:disabled{opacity:.5}input,select,textarea{font-size:16px;width:100%;color:#173d34}input[type=checkbox]{width:19px;height:19px;accent-color:#146953;vertical-align:middle;margin:0 6px 0 0}input[type=number]{appearance:textfield;text-align:center;padding:8px 2px}input::-webkit-inner-spin-button{appearance:none}.primary,.active{background:#14604f;border-color:#14604f;color:white}nav{display:flex;gap:6px;position:sticky;top:0;background:#f4f5ee;padding:8px 0;z-index:3}nav button{flex:1;padding:11px 2px}.columns,.item{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(52px,18%));gap:6px;align-items:center}.columns{text-align:center;font-size:12px;color:#5d716a;padding:14px 0 6px}.columns span:first-child{text-align:left}.item{padding:9px 0;border-top:1px solid #edf0ed;scroll-margin:90px}.item label{display:flex;align-items:center;color:#163d35;overflow-wrap:anywhere;font-weight:600;font-size:14px;line-height:1.25}.item small{grid-column:1/-1;color:#13745c}.item small:empty{display:none}.item.done input:not([type=checkbox]):not(:placeholder-shown){background:#e2f3e9;border-color:#aed8c5}.item.done label{color:#16735d}summary{font-size:16px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'＋'}details[open]>summary:after{content:'−'}summary small{margin-left:auto}progress{accent-color:#b7de80;width:100%;height:10px}footer{position:fixed;bottom:0;width:100%;background:white;box-shadow:0 -4px 22px #103d3210;padding-bottom:env(safe-area-inset-bottom);z-index:4}footer button{flex:1;padding:12px 3px}textarea{min-height:340px;line-height:1.6}#alert{position:fixed;left:50%;transform:translateX(-50%);bottom:95px;background:#123c33;color:white;border-radius:12px;padding:10px 16px;z-index:6;width:max-content;max-width:95%}#alert:empty{display:none}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0}.pair{grid-template-columns:1fr 1fr}.warn{color:#a44713;font-size:13px}.pill{display:inline-block;padding:4px 9px;border-radius:8px;background:#e2f3df;font-size:12px}label{min-width:0}.opts{display:flex;flex-wrap:wrap;gap:12px}.opts label{color:#174339}h3{margin:0 0 8px;font-size:16px}.sub{font-size:12px}#rows details{padding:15px 12px}#draft section{padding:13px}#dt{width:155px}input:focus,textarea:focus{outline:2px solid #1c916e}#settings{margin:6px 0}.hide{display:none!important}@media(max-width:430px){.item label{font-size:13px}main{padding:11px 10px 120px}.item,.columns{gap:4px}h1{font-size:23px}summary{font-size:14px}#dt{width:148px}.item input[type=checkbox]{flex-shrink:0;width:16px;height:16px}}
+[hidden]{display:none!important}
+body{background:#f6f8fa;color:#1a2f3a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK KR",sans-serif;font-variant-numeric:tabular-nums}
+main,footer>div{width:min(100%,1200px);padding:0 22px}
+main{padding-bottom:110px}
+header{padding:22px 0 14px}header>div{display:flex;align-items:center;gap:12px}header b{font-size:13px;color:#0b776a;letter-spacing:1.5px}header b:before{content:'BD';display:inline-block;background:#106354;color:white;padding:9px 8px;letter-spacing:0;border-radius:10px;margin-right:10px}
+h1{font-size:21px;letter-spacing:-1px;border-left:1px solid #ccd6da;padding-left:14px}
+button,select,input,textarea{border-color:#d7dfe4;border-radius:8px}
+button{font-weight:600}p,small,label{color:#60727e}
+nav{background:#f6f8fa;gap:22px;padding:0;border-bottom:1px solid #d7e1e4;align-items:center}
+nav button{flex:none;color:#6b7b88;background:none;border-radius:0;border:none;border-bottom:3px solid transparent;padding:12px 4px}
+nav button.active{background:none;color:#086956;border-color:#0c846d}
+#settings{margin:0 0 0 auto}#scope,#settings button,#dt{font-size:14px;padding:7px 10px}
+#settings button{color:#647582;font-size:13px}
+#count:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 309px;gap:22px;align-items:start}
+aside{position:sticky;top:69px;grid-column:2;grid-row:1}
+#work{grid-column:1;grid-row:1;min-width:0}
+section,details,#rows details{border-color:#dfe6ea;border-radius:14px;padding:16px;margin:16px 0;box-shadow:0 2px 5px #18384204}
+aside section.hero{background:white;border:1px solid #dfe6ea;color:#193c42}
+.hero small,.hero p{color:#617682;font-size:12px}
+.hero button{font-size:12px;padding:7px;background:#ebf6f2;border:none}
+.hero p{margin:6px 0 0}#which{font-size:14px;color:#126651;font-weight:700}
+progress{height:7px;border:0;border-radius:6px;overflow:hidden;appearance:none;background:#edf0f1}
+progress::-webkit-progress-bar{background:#edf0f1}progress::-webkit-progress-value{background:#119d80}
+#rows details{padding:0;overflow:hidden}
+summary{padding:0}#rows summary{padding:13px 16px;background:#fff}
+#rows summary:before{content:'';height:15px;width:4px;border-radius:5px;background:#14957d}
+#rows summary small{font-size:12px;background:#eff4f5;padding:2px 8px;border-radius:10px}
+.item,.columns{grid-template-columns:minmax(0,1fr) repeat(3,13%) 12% 16%;gap:8px;padding:5px 16px;scroll-margin:100px}
+.columns{background:#f4f7fa;color:#566c76;padding-block:8px;font-weight:600}
+.item:hover,.item:focus-within{background:#f4faf8}
+.item.done{background:#f7fcfa}
+.item label:first-child{color:#253b46;font-weight:550;gap:4px}
+.item input[type=number],.item label input[type=number]{font:500 15px/1.3 system-ui;padding:6px 1px;height:33px;background:#fbfcfd;border-color:#dce4e9}
+.item input::placeholder{color:#b4c1c9}
+.item.done input:not([type=checkbox]):not(:placeholder-shown){background:white;border-color:#b9d6ce;color:#164139}
+.item input[type=checkbox]{width:16px;height:16px;flex-shrink:0}
+.item label[id^=ratio]{grid-column:5;grid-row:1;font-size:0;display:block}
+.item label[id^=ratio] input{width:100%!important;background:#fffbf1}
+.item small{grid-column:6;grid-row:1;text-align:center;font-size:15px;line-height:1.25;font-weight:700;color:#08735f;overflow-wrap:anywhere}
+.item small:empty{display:block}.item small:empty:before{content:'–';color:#c3cdd2}
+.item select{grid-column:1/3!important;width:auto;padding:3px;font-size:12px}
+#jump button{border:none;background:none;width:100%;display:flex;justify-content:space-between;text-align:left;padding:8px 2px;font-weight:500;font-size:13px}
+#jump button:hover{background:#eef6f4}
+#jump b{color:#0e806d}
+#combinedLabel{margin-top:10px}
+#help{font-size:13px;line-height:1.8}
+#help p{margin:6px 0}#draft,#share{max-width:780px;margin:auto}
+footer>div{justify-content:flex-end;padding-block:11px}footer button{flex:none;padding:11px 25px}
+#live{margin-right:auto;color:#486359;font-size:13px}footer{box-shadow:none;border-top:1px solid #dae4e8}
+@media(max-width:1010px){
+#count:not([hidden]){display:flex;flex-direction:column;gap:0}aside,#work{width:100%}aside{position:static}#jumpPanel,#help{display:none}
+aside section.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;padding:8px 14px;margin:10px 0 0}
+.hero br,#saved{display:none}#score{font-size:17px;margin-left:8px}
+}
+@media(max-width:720px){
+main,footer>div{padding-inline:10px}main{padding-bottom:100px}
+header{padding:11px 0 6px}header b{font-size:0}header b:before{font-size:13px;margin:0;padding:7px}h1{border:none;padding:0;font-size:18px}header>div{gap:7px}
+nav{gap:0;flex-wrap:wrap;padding-bottom:5px}nav button{flex:1;padding:8px 0;font-size:13px}#settings{width:100%;margin-top:6px}#scope,#settings button{padding:5px 9px}
+aside section.hero{display:block;padding:7px 10px}progress{display:block;margin:5px 0;height:4px}
+.item,.columns{grid-template-columns:minmax(0,1fr) repeat(3,15%) 18%;gap:4px;padding:6px}
+.item input[type=number],.item label input[type=number]{font-size:16px;height:36px}
+.item label:first-child{font-size:12px;gap:0;overflow-wrap:anywhere}
+.item small{grid-column:5;font-size:13px}
+.item label[id^=ratio]{grid-row:2;grid-column:1/-1;display:flex;font-size:12px;justify-content:flex-end;gap:6px}
+.item label[id^=ratio] input{width:72px!important}
+.columns span:nth-child(5){display:none}
+#rows summary{padding:11px;font-size:14px}#rows details{margin:10px 0}
+footer button{flex:1;padding:11px 2px}#live{display:none}#saved{display:block;margin-top:3px;font-size:11px}
+}
+@media(min-width:721px){.item label[id^=ratio]{grid-column:5!important}.item small{font-size:14px}}
+@media(max-width:720px){nav{display:grid;grid-template-columns:repeat(3,1fr)}#settings{grid-column:1/-1}#scope{flex:1;width:0}#settings button{white-space:nowrap}}
+</style>
+<main><header><div><b>BROADWAY</b><h1>재고 체크</h1></div><input aria-label="조사 날짜" id=dt type=date></header>
+<nav><button onclick="view(0)">재고 입력</button><button onclick="view(1)">영어 보고</button><button onclick="view(2)" id=cartTab>장바구니</button>
+<div id=settings><div class=bar><select id=scope aria-label="업체"></select><button style="flex-shrink:0" onclick="clearList()">다시 시작</button></div></div>
+</nav><div id=count><aside><section class=hero><div class=bar><div><small id=which>Factory</small><br><strong id=score></strong>　<small>품목 확인</small></div><button style="color:#15473d" onclick="nextEmpty()">미입력 찾기 ↓</button></div><progress id=prog></progress><p id=saved></p></section>
+<section id=jumpPanel><h3>구역별 진행 상황</h3><div id=jump></div></section><section id=help><h3>입력 방법</h3><p>없으면 0, 미확인은 빈칸으로 둬.</p><p>프렙을 입력하면 박스당 수량을 설정할 수 있어. 모르면 박스 수를 따로 표시해.</p><p>창고에는 매장에 포함되지 않은 수량만 입력해.</p><p>Enter 키로 다음 품목에 이동해.</p></section></aside><div id=work><label id=combinedLabel><input type=checkbox id=combined>B&amp;E는 매장과 창고를 합친 수량으로 입력</label><div id=rows></div>
+<section><h3>품목 추가</h3><div class=bar><input id=custom placeholder="영어 품목명과 규격"><button style="flex:none" onclick="add()">+ 추가</button></div></section>
+</div>
+</div><div hidden id=share><section><h3>카톡에 보낼 재고 목록</h3><div class=grid><label>받는 사람<input id=who placeholder="Mimi / team"></label><label>시작 문구<select id=greet><option value="yes">인사 포함</option><option value="no">원본 양식</option></select></label><label>미확인 품목<select id=missing><option value="no">생략</option><option value="yes">빈칸 유지</option></select></label></div>
+<div class=opts><label><input type=checkbox id=be>B&amp;E도 함께</label><label><input type=checkbox id=storage>창고까지 전부 확인</label></div>
+<p>창고 칸을 비워 두면 매장 기준으로 계산해. 환산값을 모르는 프렙은 박스 수를 따로 표시해.</p>
+<input id=note placeholder="추가 전달사항 (영어, 선택)"><p id=check class=warn></p><textarea readonly id=message></textarea><button onclick="download('message')">TXT 저장</button></section></div>
+<div hidden id=draft><section><h3>검토용 장바구니 · 포털 미연결</h3><p>재고를 입력한 품목이 표시돼. 담을 수량은 직접 입력하거나 계산 후 추천값을 적용해. 0 또는 빈칸은 제외돼.</p>
+<details id=guide><summary>계산 기준과 배송일</summary><p>Factory는 조사 이틀 후부터 가능한 배송일을 찾아. 일반 화~일, 특수 야채 화·목·토. 공휴일은 직접 조정해. 다른 업체는 직접 수량을 입력해.</p>
+<div id=dates class="grid pair"></div><label>조사 후 오늘 남은 사용 비율<select id=rem><option value="0">생산 완료 0%</option><option value=".25">25%</option><option value=".5">50%</option><option value="1">100%</option></select></label>
+<p>하루 기준은 2026년 9월 28일~12월 20일 Factory 주문 104건의 일평균 발주량이야. 실제 소진량과 달라질 수 있어. 창고 포함 시 창고에 0, 예정 주문이 없으면 입고에 0을 입력해.</p><p>하루 기준 × (오늘 남은 비율 + 내일부터 다음 회차 전날까지 일수) + 여유량 − 보유량 − 기간 내 기존 입고량. 음수는 0, 소수점은 올림. 다음 회차 도착 전 추가 소요분은 여유량에 반영해.</p></details></section>
+<div id=orderRows></div><section id=cartOut><h3>영어 주문 검토 목록</h3><textarea readonly id=orderText></textarea><button onclick="download('orderText')">TXT 저장</button></section></div>
+</main><footer><div><span id=live></span><button id=left></button><button class=primary id=right></button></div></footer><div id=alert role=status></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const source=`PS|P Salmon Sashimi 350g|689|EA
+KS|P Kingfish Sashimi 300g|91
+N|Salmon Grilled Nigiri 1kg|339
+FN|Salmon Fresh Nigiri 1kg|158
+PN|P Salmon Nigiri 500g|171
+TN|Tuna Nigiri 250g|175
+KN|P Kingfish Nigiri 300g|139
+PB|상품명 확인
+Belly|상품명 확인
+Tuna block|Tuna no slice 400g|50
+Salmon R|Salmon Roll 800g|615|PACK|3
+Tuna soy(mayo)|Tuna Soy 2kg|276|PACK|2
+Salmon dice|Salmon Diced 500g|317
+Teriyaki Chicken|Chicken Teriyaki 1kg|152
+Roll Chicken|Chicken Fried Roll 1.5kg|188
+Cheese|Cheese Sauce 1kg|60
+Chilli paste|Chilli Paste 규격 확인
+Chunky sauce|Chunky Sauce 5L|6|BOTTLE
+Spicy sauce|Spicy Sauce 규격 확인
+Tendon sauce|Tendon Sauce 5L|3|BOTTLE
+Nori special cut|Nori Special Cut 100pcs|387
+Nori half cut|Nori Half Cut 100pcs|88
+Sesame dressing|Sesame dressing sauce
+Noodle sashimi|Noodle Sashimi 1kg|52
+Oil|Vegetable Oil 20L|45|EA
+Rice|Rice White Raw 소포장·20kg 확인
+Avo|Avocado|287|TRAY
+Cucumber slice|Cucumber Slice 700g|211
+Tomato|Cherry tomato|86
+Lemon|Lemon|310|EA
+Alfalfa|Alfalfa 120g|70|PUNNET
+Mixed salad|Mixed Salad 500g 환산|146
+Kale|Kale|53|BUNCH
+Cabbage|Cabbage Slice 500g|61
+Red onion|Red Onion Slice 300g|62
+Cucumber paper|Cucumber Paper 700g|57
+Shallots|Shallot Slice 300g|42
+Egg salad|Egg Salad 1.5kg|54
+Wakame (Seaweed)|Wakame 1kg|136
+Hotate (Scallop)|Hotate 5S 1kg|62
+Veg tempt|Kakiage Nigiri 단위 확인||BOX
+Crab sticks|Crab Stick shredded 10kg 확인||BOX
+Eel|Eel Slice 200g|37
+Tobikko|Tobikko 500g 공급처 확인`;
+const base=()=>source.split('\n').map(line=>{let [n,name,total,u='PACK',f='']=line.split('|');return {n,name,u,f,rate:total?String(+(total/84).toFixed(4)):'',g:['Cabbage','Red onion','Cucumber paper','Shallots','Egg salad'].includes(n)?1:0}});
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Australia/Sydney'}).format(new Date()),day=s=>Date.parse(s+'T00:00:00Z')/86400000,iso=d=>new Date(d*86400000).toISOString().slice(0,10),weekday=d=>'일월화수목금토'[(d+4)%7],num=v=>v!==undefined&&v!==''&&Number.isFinite(+v)&&+v>=0,round=n=>+n.toFixed(3);
+const titles=['Factory','B&E','JFC','NIPPON','General','CCA',"Farmer Joe’s"],groups=['Frozen & defrosted','Fresh/dry/sauces','Veg all day','Special veg','Frozen check in store','Extra items'];
+const sets=[[],['[28380] Chicken Breast Schnitzel 5kg','[10300] Mini Korean Fried Boneless Chicken'],['Sushi Vinegar 18L','Amazu Shoga White','Ebi Korokke','Nama Wasabi 750g','Bamboo Leaves','MAXMAYO GF 1kg','Ponzu 1.8L','AJIKAN Leg Stick','Atsuyaki Tamago','DAIKYO Inari','RJ Lobster Salad Blue','Mini Amazu Shoga Pink','GF Fresh Soy Sauce 3ml','MARUKOME FD Ryotei Aji'],['HERO SAUCE 2.25kg','V TAKOYAKI M','Frozen Sakusaku Breaded Shrimp','White Sesame','Black Sesame','Aosa Powder','Clear Container M1','Medicom Clear Glove XL','Tobikko Orange'],['Wasabi','Sweet & Spicy 10L','Garlic & Soy 10L','S05 Sakura','WBaby box set','Z16 Set','Wooden Square Set','9oz Cup SET','9oz Cup BODY ONLY','9oz Cup LID ONLY','Z36 LID ONLY','Salad Bowl SET','Salad Bowl LID ONLY','Tortilla Boats','Paper bags','Plastic bags','Chopsticks','Straws','Gloves','Chux','Sponge','Dishwashing liquid','Window cleaner','Gas'],['Franklin Still Water 600ml','Coca-Cola','Fuze Tea','Apple Juice','Orange Juice','Fanta'],[]];
+function items(z){if(!z)return base().map((x,i)=>({...x,h:i<15?0:i<26?1:i<33?2:i<38?3:4}));return sets[z].map(n=>({n,h:0,u:z==1?'CTN':z==5?'CASE':'PACK'}))}
+const key='broadwayCount6';let db={dt:today(),z:0,who:'Mimi',list:titles.map((_,i)=>items(i)),rem:'.25',greet:'no',missing:'yes',note:''},page=0;
+try{db=JSON.parse(localStorage.getItem(key))||db}catch{}
+const list=()=>db.list[db.z],ok=x=>num(x.s)&&!x.off,selected=()=>db.z===0&&db.be?[0,1]:[db.z],all=()=>selected().flatMap(z=>db.list[z]);
+function dates(){db.dates=['화수목금토일','화목토'].map(days=>{let a=day(db.dt)+2;while(!days.includes(weekday(a)))a++;let b=a+1;while(!days.includes(weekday(b)))b++;return [iso(a),iso(b)]})}
+if(!db.dates)dates();
+function tip(s){$('alert').textContent=s;clearTimeout(tip.t);tip.t=setTimeout(()=>$('alert').textContent='',2600)}
+function save(){let a=list(),n=a.filter(ok).length;
+$('live').textContent=titles[db.z]+'　·　'+n+'개 확인　/　'+(a.length-n)+'개 남음';
+$('jump').innerHTML=[...new Set(a.map(x=>x.h))].map(h=>{let part=a.filter(x=>x.h==h);return '<button onclick="jumpTo('+h+')">'+esc(db.z?titles[db.z]:groups[h])+'<b>'+part.filter(ok).length+' / '+part.length+'</b></button>'}).join('');$('which').textContent=titles[db.z];$('score').textContent=n+' / '+a.length;$('prog').max=a.length||1;$('prog').value=n;$('cartTab').textContent='장바구니 '+a.filter(x=>+x.q>0).length;
+try{localStorage.setItem(key,JSON.stringify(db));$('saved').textContent=db.dt+' · '+(db.dt!=today()?'오늘과 날짜가 달라요 · ':'')+'이 브라우저에 자동 저장'}catch{$('saved').textContent='저장 제한 · 종료 전에 목록을 복사해 줘.'}}
+function newDay(){let d=$('dt').value;if(!d){$('dt').value=db.dt;return}if(db.list.flat().some(x=>num(x.s))&&!confirm('조사 날짜를 바꾸면 모든 업체의 이전 수량이 지워져. 먼저 복사했어?')){$('dt').value=db.dt;return}db.dt=d;db.list=titles.map((_,i)=>items(i));db.combined=false;db.note='';db.storage=false;dates();view(0)}
+function clearList(){if(confirm(titles[db.z]+'의 재고와 담은 수량을 지울까?')){db.list[db.z]=items(db.z);db.storage=false;db.note='';view(0)}}
+function add(){let n=$('custom').value.trim();if(!n)return;if(list().some(x=>x.n.toLowerCase()==n.toLowerCase()))return tip('이미 있는 품목이야');list().push({n,h:db.z?0:5,u:'PACK',extra:true});$('custom').value='';draw();save();$('s'+(list().length-1)).focus()}
+function number(x,k,i,title){return '<input aria-label="'+esc(x.n)+' '+title+'" type=number min=0 step=any inputmode=decimal placeholder="–" id="'+k+i+'" value="'+esc(x[k]??'')+'" oninput="inputVal('+i+',\''+k+'\',this)">'}
+function inputVal(i,k,e){let x=list()[i];if(e.value!==''&&+e.value<0)e.value='';x[k]=e.value;delete x.q;if(k=='s')x.off=false;db.storage=false;refresh(i);save()}
+function toggle(i){let x=list()[i];if(!num(x.s)){$('ck'+i).checked=false;$('s'+i).focus();return tip('없으면 0을 적어 줘')}x.off=!$('ck'+i).checked;delete x.q;db.storage=false;refresh(i);save()}
+function sumPrep(x){return round(+x.s+(+x.b||0)*(+x.f||0))}
+function refresh(i){let x=list()[i],a=list().filter(y=>y.h==x.h);$('ck'+i).checked=ok(x);$('r'+i).classList.toggle('done',ok(x));$('t'+i).textContent=ok(x)?String(totalText(x,db.z)).replace(/ prepped boxes?$/, ' box'):'';
+let box=$('ratio'+i);
+if(!box){box=document.createElement('label');box.id='ratio'+i;box.style.gridColumn='1/-1';box.innerHTML='프렙 1박스당 수량 <input aria-label="프렙 한 박스당 환산 수량" style="width:92px" type=number min=0 step=any inputmode=decimal placeholder="미확인" value="'+(x.f||'')+'" oninput="inputVal('+i+',&quot;f&quot;,this)">';$('r'+i).append(box)}
+box.hidden=!(+x.b>0)||(db.z===1&&db.combined);if(x.off)$('t'+i).textContent='체크 해제 · 보고 제외';else if(!num(x.s)&&(num(x.w)||num(x.b)))$('t'+i).textContent='매장 수량 필요 · 없으면 0';$('n'+x.h).textContent=a.filter(ok).length+' / '+a.length}
+$('combined').onchange=e=>{db.combined=e.target.checked;db.storage=false;draw();save()};
+function draw(){let a=list();$('combinedLabel').hidden=db.z!==1;$('combined').checked=!!db.combined;$('rows').innerHTML=(db.z?'<p>기본 품목과 직접 추가한 품목을 사용해. 규격이 다르면 품목명에 함께 적어 줘.</p>':'')+[...new Set(a.map(x=>x.h))].map(h=>'<details open id="g'+h+'"><summary>'+esc(db.z?titles[db.z]:groups[h])+'<small id=n'+h+'></small></summary><div class=columns><span>품목</span><span>매장</span><span>프렙</span><span>창고</span><span>박스당</span><span>합계</span></div>'+a.map((x,i)=>x.h!==h?'':'<div class=item id=r'+i+'><label><input id=ck'+i+' type=checkbox onchange="toggle('+i+')">'+esc(x.n)+'</label>'+number(x,'s',i,'매장')+number(x,'b',i,'프렙')+number(x,'w',i,'창고')+'<small id=t'+i+'></small></div>').join('')+'</details>').join('');a.forEach((x,i)=>{refresh(i);if(db.z==1&&db.combined){for(let k of ['b','w']){$(k+i).disabled=true;$(k+i).value=''}$('w'+i).placeholder='포함'}if(!db.z&&[22,25].includes(i)){let sel=document.createElement('select');sel.style.gridColumn='1/-1';sel.setAttribute('aria-label','규격');sel.innerHTML=(i==22?['individual packs','full packs','']:['','20kg bags','small packs','kg']).map(v=>'<option value="'+v+'">'+(v||'규격 선택')+'</option>').join('');sel.value=x.spec??(i==22?'individual packs':'');sel.onchange=()=>{x.spec=sel.value;delete x.q;save()};$('r'+i).append(sel)}})}
+function jumpTo(h){let el=$('g'+h);el.open=true;window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top-65,behavior:'smooth'})}
+function nextEmpty(){if(page!==0)view(0);let i=list().findIndex(x=>!ok(x));if(i<0)return tip(list().length?'전부 확인했어':'품목을 추가해 줘');$('g'+list()[i].h).open=true;$('s'+i).focus();$('r'+i).scrollIntoView({block:'center'})}
+function totalText(x,z){
+ if(z===1&&db.combined)return x.s;
+ const loose=round(+x.s+(num(x.w)?+x.w:0));
+ if(+x.b>0&&!(+x.f>0))return loose+' + '+x.b+' prepped box'+(+x.b===1?'':'es');
+ return round(loose+(+x.b||0)*(+x.f||0))
+}
+function line(x,z){
+ if(!ok(x))return x.n+':';
+ let spec=x.spec??(x.n=='Sesame dressing'?'individual packs':'');
+ let t=x.n+': '+x.s+(spec?' '+spec:'');
+ if(z===1&&db.combined)return t+' (shop + storage, Total: '+x.s+')';
+ if(+x.b>0)t+=' + '+x.b+' prepped box'+(+x.b===1?'':'es');
+ if(num(x.w))t+=' | Storage: '+x.w;
+ return t+' (Total: '+totalText(x,z)+')'
+}
+function report(){let a=all(),n=a.filter(ok).length,missing=a.length-n;let can=db.greet=='yes'&&n>0&&a.filter(ok).every(x=>num(x.w));if(!can)db.storage=false;$('storage').disabled=!can;$('storage').checked=!!db.storage;
+let text=db.greet=='yes'?['Hi '+(db.who.trim()||'team')+'! Here’s the Broadway stock count for '+db.dt+'.','']:[];
+for(let z of selected()){let rows=db.list[z].filter(x=>ok(x)||db.missing=='yes');if(!rows.length)continue;text.push(titles[z]+' - Stock checklist','');for(let h of new Set(rows.map(x=>x.h))){if(!z)text.push(groups[h]);for(let x of rows.filter(x=>x.h==h)){if(!z&&x.n=='Salmon R'&&rows.some(y=>y.n=='Tuna block'))text.push('');text.push('- '+line(x,z))}text.push('')}}
+if(db.greet=='yes')text.push(db.storage?'I checked both the shop and storage for all listed quantities.':'Storage is only included where shown.');if(db.note.trim())text.push('',db.note.trim());$('check').textContent=missing?missing+'개 미확인 · 복사 전 빈칸을 확인해 줘.':'확인된 품목 '+n+'개';$('message').value=n?text.join('\n').trimEnd():'';save()}
+const units=['PACK','EA','BOX','CTN','CASE','BTL','BOTTLE','SET','BUNCH','TRAY','PUNNET','KG'];
+function calc(x){if(db.z||x.extra)return {msg:'직접 입력'};let [a,b]=db.dates[x.g].map(day),t=day(db.dt),days=b-t-1+Number(db.rem);if(!(b>a&&a>t))return {msg:'배송 순서를 확인해 줘'};if(x.n=='Rice'&&x.spec!='20kg bags')return {msg:'20kg 단위로 환산한 뒤 입력'};if(!num(x.rate)||!num(x.w)||!num(x.p)||!num(x.l)||(+x.b>0&&!(+x.f>0)))return {msg:'창고·입고·사용량·프렙 환산 확인 필요'};let v=sumPrep(x)+ +x.w+ +x.p,need=x.rate*days+(+x.safe||0);return {q:Math.max(0,Math.ceil(need-v-x.l-1e-7)),msg:days+'일분 · '+iso(a)+' 배송'+(v<(a-t-1+Number(db.rem))*x.rate?' · 배송 전 부족 예상':'')}}
+function update(i,k,e){let x=list()[i];if(e.type=='number'&&e.value!==''&&(+e.value<0||k=='q'&&!Number.isInteger(+e.value)))e.value='';x[k]=e.value;if(k!='q'){delete x.q;$('q'+i).value=''}recalc(i);draftText()}
+function recalc(i){let c=calc(list()[i]);$('info'+i).textContent=c.msg;$('use'+i).disabled=c.q===undefined;$('use'+i).textContent=c.q===undefined?'직접 입력':'추천 '+c.q+' 적용'}
+function use(i){let x=list()[i];x.q=calc(x).q;$('q'+i).value=x.q;draftText()}
+function editDate(g,j,e){if(!e.value||!confirm('배송일을 수정하면 Factory에 담은 수량이 초기화돼. 변경할까?')){e.value=db.dates[g][j];return}db.dates[g][j]=e.value;db.list[0].forEach(x=>delete x.q);cart()}
+function cart(){$('guide').hidden=!!db.z;$('dates').innerHTML=db.dates.map((pair,g)=>pair.map((d,j)=>'<label>'+['일반','특수'][g]+[' 이번',' 다음'][j]+' ('+weekday(day(d))+')<input type=date value="'+d+'" onchange="editDate('+g+','+j+',this)"></label>').join('')).join('');
+$('orderRows').innerHTML=list().map((x,i)=>{if(!ok(x))return '';let manual=db.z||x.extra;return '<section><div class=bar><b>'+esc(x.n)+'</b><small>매장 '+x.s+(db.z==1&&db.combined?' (창고 포함)':' · 창고 '+(x.w||'미확인'))+'</small></div>'+(manual?'':'<small>'+esc(x.name)+' · '+x.u+' 기준</small><div class=grid>'+[['p','이번 배송 전 입고'],['l','이후 기존 입고'],['rate','하루 기준'],['safe','여유량'],...(+x.b>0?[['f','프렙 1박스당']]:[])].map(([k,n])=>'<label>'+n+'<input inputmode=decimal type=number step=any min=0 value="'+(x[k]??'')+'" oninput="update('+i+',\''+k+'\',this)"></label>').join('')+'</div>')+'<p class=warn id=info'+i+'></p><div class=grid><button id=use'+i+' onclick="use('+i+')" '+(manual?'hidden':'')+'></button><label>담을 수량<input type=number min=0 inputmode=numeric placeholder="–" id=q'+i+' value="'+(x.q??'')+'" oninput="update('+i+',\'q\',this)"></label><label>단위<select '+(manual?'':'disabled')+' onchange="update('+i+',\'u\',this)">'+units.map(u=>'<option '+(x.u==u?'selected':'')+'>'+u+'</option>').join('')+'</select></label></div></section>'}).join('')||'<section>재고 입력에서 먼저 수량을 적어 줘.</section>';list().forEach((x,i)=>{if(ok(x))recalc(i)});draftText()}
+function draftText(){let a=list().filter(x=>ok(x)&&+x.q>0);$('orderText').value=a.length?['Broadway | '+titles[db.z]+' | DRAFT ONLY | '+db.dt,'Hi '+(db.who.trim()||'team')+'! Could you please check these quantities before I place the order?','',...a.map(x=>(db.z||x.extra?'':db.dates[x.g][0]+' | ')+x.n+' — '+x.q+' '+x.u)].join('\n'):'';save()}
+async function copy(id){let el=$(id);if(!el.value)return tip('먼저 수량을 입력해 줘');try{await navigator.clipboard.writeText(el.value);tip('복사 완료 · 카톡에 붙여넣어 줘')}catch{if(page==0)view(1);el.focus();el.select();el.setSelectionRange(0,el.value.length);let done=false;try{done=document.execCommand('copy')}catch{}tip(done?'복사 완료':'선택된 글을 길게 눌러 복사해 줘')}}
+function download(id){if(!$(id).value)return tip('목록이 비어 있어');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).value],{type:'text/plain;charset=utf-8'}));a.download='Broadway-'+titles[db.z]+'-'+db.dt+'-'+id+'.txt';a.click()}
+function view(j){page=j;['count','share','draft'].forEach((id,i)=>{$(id).hidden=i!=j;document.querySelectorAll('nav button')[i].className=i==j?'active':''});$('dt').value=db.dt;$('scope').value=db.z;
+for(let k of ['who','note','missing','greet','rem'])$(k).value=db[k];$('be').checked=!!db.be;$('be').parentElement.hidden=db.z!=0;
+if(j===0)draw();if(j===1)report();if(j===2)cart();
+$('left').textContent=['영어 미리보기','재고 수정','담은 목록 보기'][j];$('left').onclick=()=>j==2?$('cartOut').scrollIntoView():view(1-j);$('right').textContent=j==2?'장바구니 복사':'재고 목록 복사';$('right').onclick=()=>{if(j!==2)report();copy(j===2?'orderText':'message')};save();scrollTo(0,0)}
+$('scope').innerHTML=titles.map((n,i)=>'<option value="'+i+'">'+esc(n)+'</option>').join('');$('scope').onchange=e=>{db.z=+e.target.value;db.storage=false;db.note='';view(page)};$('dt').onchange=newDay;
+for(let k of ['who','greet','missing','note','storage','be'])$(k).oninput=e=>{db[k]=e.target.type=='checkbox'?e.target.checked:e.target.value;report()};
+$('rem').onchange=e=>{db.rem=e.target.value;db.list[0].forEach(x=>delete x.q);cart()};
+$('rows').onkeydown=e=>{if(e.key=='Enter'&&e.target.type=='number'){e.preventDefault();let i=+e.target.id.slice(1)+1;if($('s'+i)){$('g'+list()[i].h).open=true;$('s'+i).focus()}else view(1)}};
+view(0)
+</script></html>

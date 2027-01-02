@@ -360,14 +360,14 @@ function number(x,k,i,title){return '<input aria-label="'+esc(x.n)+' '+title+'" 
 function inputVal(i,k,e){let x=list()[i];if(e.value!==''&&+e.value<0)e.value='';x[k]=e.value;delete x.enough;delete x.q;if(k=='s')x.off=false;db.storage=false;refresh(i);save()}
 function toggle(i){let x=list()[i];if(!num(x.s)){$('ck'+i).checked=false;$('s'+i).focus();return tip('없으면 0을 적어 줘')}delete x.enough;x.off=!$('ck'+i).checked;delete x.q;db.storage=false;refresh(i);save()}
 function sumPrep(x){return round(+x.s+(+x.b||0)*(+x.f||0))}
-function refresh(i){let x=list()[i],a=list().filter(y=>y.h==x.h);$('ck'+i).checked=ok(x);$('r'+i).classList.toggle('done',ok(x));$('t'+i).textContent=ok(x)?String(totalText(x,db.z)).replace(/ prepped boxes?$/, ' box'):'';
+function refresh(i){let x=list()[i],a=list().filter(y=>y.h==x.h);$('ck'+i).checked=ok(x);$('r'+i).classList.toggle('done',ok(x));$('t'+i).textContent=ok(x)?String(totalText(x,db.z)):'';
 let box=$('ratio'+i);
 if(!box){box=document.createElement('label');box.id='ratio'+i;box.style.gridColumn='1/-1';box.innerHTML='프렙 1박스당 수량 <input aria-label="프렙 한 박스당 환산 수량" style="width:92px" type=number min=0 step=any inputmode=decimal placeholder="미확인" value="'+(x.f||'')+'" oninput="inputVal('+i+',&quot;f&quot;,this)">';$('r'+i).append(box)}
 box.hidden=!(+x.b>0)||(db.z===1&&db.combined)||(+x.f>0&&box.dataset.edit!=='yes');if(!box.dataset.ready){box.dataset.ready='1';let b=document.createElement('button');b.className='ratioToggle';b.ariaLabel='프렙 한 박스당';b.type='button';b.id='rtog'+i;b.onclick=()=>{box.dataset.edit=box.hidden?'yes':'no';refresh(i);if(!box.hidden)box.querySelector('input').focus()};$('r'+i).append(b);box.querySelector('input').onfocus=()=>box.dataset.edit='yes'}$('rtog'+i).hidden=!(+x.b>0&&+x.f>0)||(db.z===1&&db.combined);$('rtog'+i).textContent='×'+x.f;if(x.off)$('t'+i).textContent='체크 해제 · 보고 제외';else if(!num(x.s)&&(num(x.w)||num(x.b)))$('t'+i).textContent='매장 수량 필요 · 없으면 0';let y=book[prev(db.dt)]?.list[db.z].find(v=>v.n===x.n)
 if(y&&ok(y)&&!x.off){if(!ok(x)&&!$('t'+i).textContent)$('t'+i).textContent='–';
  let c=compareDay(db.dt,x.n),p=document.createElement('span');p.className='prior'
  let prior=db.z===1&&book[prev(db.dt)].combined?y.s:totalText(y,0)
- p.textContent='전일 '+String(prior).replace(/ prepped boxes?$/,' box')+(c.diff!=null?' ('+(c.diff>0?'+':'')+c.diff+')':'')
+ p.textContent='전일 '+String(prior)+(c.diff!=null?' ('+(c.diff>0?'+':'')+c.diff+')':'')
  $('t'+i).append(p)
 }
 $('n'+x.h).textContent=a.filter(ok).length+' / '+a.length}
@@ -375,25 +375,26 @@ $('combined').onchange=e=>{db.combined=e.target.checked;db.storage=false;draw();
 function draw(){let a=list();$('combinedLabel').hidden=db.z!==1;$('combined').checked=!!db.combined;$('rows').innerHTML=(db.z?'':'')+[...new Set(a.map(x=>x.h))].map(h=>'<details open id="g'+h+'"><summary>'+esc(db.z?titles[db.z]:groups[h])+'<small id=n'+h+'></small></summary><div class=columns><span>품목</span><span>매장</span><span>프렙</span><span>창고</span><span>박스당</span><span>합계</span></div>'+a.map((x,i)=>x.h!==h?'':'<div class=item id=r'+i+'><label><input id=ck'+i+' type=checkbox onchange="toggle('+i+')">'+esc(x.n)+'</label>'+number(x,'s',i,'매장')+number(x,'b',i,'프렙')+number(x,'w',i,'창고')+'<small id=t'+i+'></small></div>').join('')+'</details>').join('');a.forEach((x,i)=>{refresh(i);if(db.z==1&&db.combined){for(let k of ['b','w']){$(k+i).disabled=true;$(k+i).value=''}$('w'+i).placeholder='포함'}if(!db.z&&[22,25].includes(i)){let sel=document.createElement('select');sel.style.gridColumn='1/-1';sel.setAttribute('aria-label','규격');sel.innerHTML=(i==22?['individual packs','full packs','']:['','20kg bags','small packs','kg']).map(v=>'<option value="'+v+'">'+(v||'규격 선택')+'</option>').join('');sel.value=x.spec??(i==22?'individual packs':'');sel.onchange=()=>{x.spec=sel.value;delete x.q;save()};$('r'+i).append(sel)}});setupSearch()}
 function jumpTo(h){resetSearch();let el=$('g'+h);el.open=true;window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top-8,behavior:'smooth'})}
 function nextEmpty(){if(page!==0)view(0);resetSearch();let i=list().findIndex(x=>!ok(x));if(i<0)return tip(list().length?'전부 확인했어':'품목을 추가해 줘');$('g'+list()[i].h).open=true;$('s'+i).focus();$('r'+i).scrollIntoView({block:'center'})}
+function prepText(b){return b+' prepped box'+(+b<=1?'':'es')}
 function totalText(x,z){
  if(z===1&&db.combined)return x.s;
  const loose=round(+x.s+(num(x.w)?+x.w:0));
- if(+x.b>0&&!(+x.f>0))return loose+' + '+x.b+' prepped box'+(+x.b===1?'':'es');
+ if(+x.b>0&&!(+x.f>0))return loose+' + '+prepText(x.b);
  return round(loose+(+x.b||0)*(+x.f||0))
 }
 function line(x,z){
  if(!ok(x))return x.n+':';
  let spec=x.spec??(x.n=='Sesame dressing'?'individual packs':'');
  let t=x.n+': '+x.s+(spec?' '+spec:'');
- if(z===1&&db.combined)return t+' (shop + storage, Total: '+x.s+')';
- if(+x.b>0)t+=' + '+x.b+' prepped box'+(+x.b===1?'':'es');
+ if(z===1&&db.combined)return t+' (shop + storage)';
+ if(+x.b>0)t+=' + '+prepText(x.b);
  if(num(x.w))t+=' | Storage: '+x.w;
- return t+' (Total: '+totalText(x,z)+')'
+ return +x.b>0&&+x.f>0?t+' (Total: '+totalText(x,z)+')':t
 }
 function report(){let a=all(),n=a.filter(ok).length,missing=a.length-n;let can=db.greet=='yes'&&n>0&&a.filter(ok).every(x=>num(x.w));if(!can)db.storage=false;$('storage').disabled=!can;$('storage').checked=!!db.storage;
 let text=db.greet=='yes'?['Hi '+(db.who.trim()||'team')+'! Here’s the store stock count for '+db.dt+'.','']:[];
 for(let z of selected()){let rows=db.list[z].filter(x=>ok(x)||db.missing=='yes');if(!rows.length)continue;text.push(titles[z]+' - Stock checklist','');for(let h of new Set(rows.map(x=>x.h))){if(!z)text.push(groups[h]);for(let x of rows.filter(x=>x.h==h)){if(!z&&x.n=='Salmon R'&&rows.some(y=>y.n=='Tuna block'))text.push('');text.push('- '+line(x,z))}text.push('')}}
-if(db.greet=='yes')text.push(db.storage?'I checked both the shop and storage for all listed quantities.':'Storage is only included where shown.');if(db.note.trim())text.push('',db.note.trim());$('check').textContent=missing?missing+'개 미확인 · 복사 전 빈칸을 확인해 줘.':'확인된 품목 '+n+'개';$('message').value=n?text.join('\n').trimEnd():'';save()}
+if(db.greet=='yes'&&db.storage)text.push('I checked both the shop and storage for all listed quantities.');if(db.note.trim())text.push('',db.note.trim());$('check').textContent=missing?missing+'개 미확인 · 복사 전 빈칸을 확인해 줘.':'확인된 품목 '+n+'개';$('message').value=n?text.join('\n').trimEnd():'';save()}
 const units=['PACK','EA','BOX','CTN','CASE','BTL','BOTTLE','SET','BUNCH','TRAY','PUNNET','KG','DRUM'];
 let suggest=false,filterText=''
 function forecast(x){
